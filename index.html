@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Critical Thinking Coach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js",
+          "safevalues/": "https://esm.sh/safevalues@^1.2.0/",
+          "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
+          "markdown-it": "https://esm.sh/markdown-it@^14.1.0",
+          "@google/genai": "https://esm.run/@google/genai"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Critical Thinking Coach</h1>
+    </header>
+    <main id="app-container">
+      <div class="mode-selector">
+        <button id="mode-prompt-btn" class="active">Practice with Prompt</button>
+        <button id="mode-analyze-btn">Analyze My Writing</button>
+      </div>
+
+      <!-- Mode 1: Practice with a generated prompt -->
+      <div id="prompt-practice-mode">
+        <section class="card">
+          <div class="card-header">
+            <h2>Your Prompt</h2>
+            <div class="card-header-actions">
+              <button id="view-prompt-history-btn" class="secondary">
+                View History
+              </button>
+              <button id="new-prompt-btn" title="Get a new prompt">
+                New Prompt
+              </button>
+            </div>
+          </div>
+          <div id="prompt-text">Loading a new prompt...</div>
+          <hr class="card-divider" />
+          <h2>Your Response</h2>
+          <textarea
+            id="writing-area"
+            placeholder="Write your response to the prompt here..."
+            aria-label="Writing response area"
+          ></textarea>
+          <button id="analyze-prompt-btn" class="primary">
+            Analyze Response
+          </button>
+        </section>
+
+        <section id="feedback-container" class="card hidden">
+          <h2>Analysis</h2>
+          <div id="feedback-output"></div>
+          <div id="progress-report-container"></div>
+        </section>
+      </div>
+
+      <!-- Mode 2: Analyze user's own writing -->
+      <div id="analyze-writing-mode" class="hidden">
+        <section class="card">
+          <div class="card-header">
+            <h2>Your Writing</h2>
+            <div class="card-header-actions">
+              <button id="view-analyze-history-btn" class="secondary">
+                View History
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="own-writing-area"
+            placeholder="Paste or write any text you'd like to have analyzed for critical thinking..."
+            aria-label="Your own writing area"
+          ></textarea>
+          <button id="analyze-own-writing-btn" class="primary">
+            Analyze My Writing
+          </button>
+        </section>
+
+        <section id="own-feedback-container" class="card hidden">
+          <h2>Analysis</h2>
+          <div id="own-feedback-output"></div>
+          <div id="own-progress-report-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- History Modals -->
+    <dialog id="prompt-history-modal" class="history-modal">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2>Prompt Practice History</h2>
+          <button class="close-btn" aria-label="Close history">&times;</button>
+        </header>
+        <main class="modal-body">
+          <div class="history-list-container">
+            <ul class="history-list"></ul>
+          </div>
+          <div class="history-detail-container">
+            <div class="history-detail-placeholder">
+              Select an item to see details.
+            </div>
+            <div class="history-detail-content hidden"></div>
+          </div>
+        </main>
+        <footer class="modal-footer">
+          <button class="clear-history-btn danger">Clear History</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="analyze-history-modal" class="history-modal">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2>Writing Analysis History</h2>
+          <button class="close-btn" aria-label="Close history">&times;</button>
+        </header>
+        <main class="modal-body">
+          <div class="history-list-container">
+            <ul class="history-list"></ul>
+          </div>
+          <div class="history-detail-container">
+            <div class="history-detail-placeholder">
+              Select an item to see details.
+            </div>
+            <div class="history-detail-content hidden"></div>
+          </div>
+        </main>
+        <footer class="modal-footer">
+          <button class="clear-history-btn danger">Clear History</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
